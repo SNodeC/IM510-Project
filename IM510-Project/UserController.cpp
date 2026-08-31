@@ -4,6 +4,8 @@
 #include "RegisterHtmlProvider.h"
 #include "WebServer.h"
 
+#include <SemanticLog.h>
+
 UserController::UserController() {}
 
 void UserController::initRoutes(WebServer &webServer) {
@@ -59,14 +61,14 @@ void UserController::initRoutes(WebServer &webServer) {
                   "('" +
                       userName + "', '" + email + "', '" + password + "')",
                   [res, &webServer, userName]() -> void {
-                    VLOG(0)
+                    snode::semantic::appLog().debug()
                         << "Query successful"; // num = affected rows I guess
                     webServer.setLoggedInUserName(userName);
                     res->redirect("/");
                   },
                   [](const std::string &errorString,
                      unsigned int errorNumber) -> void {
-                    VLOG(0) << "Query failed 1: " << errorString << " : "
+                    snode::semantic::appLog().error() << "Query failed 1: " << errorString << " : "
                             << errorNumber;
                   });
             } else {
@@ -76,7 +78,7 @@ void UserController::initRoutes(WebServer &webServer) {
           }
         },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed 2: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed 2: " << errorString << " : " << errorNumber;
         });
   });
 
@@ -105,7 +107,7 @@ void UserController::initRoutes(WebServer &webServer) {
               if (row != nullptr) {
                 if (row[1] == userName && row[3] == password) {
                   this->found = 1;
-                  VLOG(0) << this->found;
+                  snode::semantic::appLog().debug() << this->found;
                 }
               } else {
                 if (this->found == 1) {
@@ -116,7 +118,7 @@ void UserController::initRoutes(WebServer &webServer) {
             },
             [](const std::string &errorString,
                unsigned int errorNumber) -> void {
-              VLOG(0) << "Query failed 3: " << errorString << " : "
+              snode::semantic::appLog().error() << "Query failed 3: " << errorString << " : "
                       << errorNumber;
             });
       } else {

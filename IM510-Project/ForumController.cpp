@@ -2,6 +2,8 @@
 
 #include "WebServer.h"
 
+#include <SemanticLog.h>
+
 ForumController::ForumController() {}
 
 void ForumController::initRoutes(WebServer &webServer) {
@@ -13,9 +15,9 @@ void ForumController::initRoutes(WebServer &webServer) {
         "(2, 'Lorem Ipsum', NOW(), '2'),"
         "(3, 'Dolor sit amet', NOW(), '3');",
 
-        []() -> void { VLOG(0) << "Query successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Query successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
@@ -31,9 +33,9 @@ void ForumController::initRoutes(WebServer &webServer) {
         "(8, 'Takimata sanctus est', NOW(), '5', '2'),"
         "(9, 'At vero eos et accusam', NOW(), '6', '3');",
 
-        []() -> void { VLOG(0) << "Query successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Query successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
@@ -63,9 +65,9 @@ void ForumController::initRoutes(WebServer &webServer) {
         "NOW(), '6', '5'),"
         "(20, 'Psssssss', NOW(), '2', '6');",
 
-        []() -> void { VLOG(0) << "Query successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Query successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
@@ -79,9 +81,9 @@ void ForumController::initRoutes(WebServer &webServer) {
         "(7, 'Iggy', 'example@adress.com', 'd0g'),"
         "(8, 'Joni', 'example@adress.com', '0000000');",
 
-        []() -> void { VLOG(0) << "Query successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Query successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     res->redirect("/");
@@ -90,29 +92,29 @@ void ForumController::initRoutes(WebServer &webServer) {
   // Delete all data from database
   webServer.webApp.get("/deleteAll", [&webServer] APPLICATION(req, res) {
     webServer.database.mariadb.exec(
-        "DELETE FROM `topic`", []() -> void { VLOG(0) << "Delete successful"; },
+        "DELETE FROM `topic`", []() -> void { snode::semantic::appLog().debug() << "Delete successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
         "DELETE FROM `thread`;",
-        []() -> void { VLOG(0) << "Delete successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Delete successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
-        "DELETE FROM `post`;", []() -> void { VLOG(0) << "Delete successful"; },
+        "DELETE FROM `post`;", []() -> void { snode::semantic::appLog().debug() << "Delete successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
 
     webServer.database.mariadb.exec(
         "DELETE FROM `users`;",
-        []() -> void { VLOG(0) << "Delete successful"; },
+        []() -> void { snode::semantic::appLog().debug() << "Delete successful"; },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed: " << errorString << " : " << errorNumber;
         });
     res->redirect("/");
   });
