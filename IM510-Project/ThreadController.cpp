@@ -3,6 +3,8 @@
 #include "StyleHtmlProvider.h"
 #include "WebServer.h"
 
+#include <SemanticLog.h>
+
 ThreadController::ThreadController() {}
 
 void ThreadController::initRoutes(WebServer &webServer) {
@@ -96,7 +98,7 @@ void ThreadController::initRoutes(WebServer &webServer) {
           }
         },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed 5: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed 5: " << errorString << " : " << errorNumber;
         });
   });
 
@@ -135,11 +137,11 @@ void ThreadController::initRoutes(WebServer &webServer) {
                       "</div>" +
                       styleProvider.getHtml());
           } else {
-            VLOG(0) << "User not found.";
+            snode::semantic::appLog().debug() << "User not found.";
           }
         },
         [res](const std::string &error, unsigned int errorNum) -> void {
-          VLOG(0) << "User not found: " << error << ", " << errorNum << ".";
+          snode::semantic::appLog().warn() << "User not found: " << error << ", " << errorNum << ".";
           res->redirect("/");
         });
   });
@@ -157,11 +159,11 @@ void ThreadController::initRoutes(WebServer &webServer) {
                 threadName + "', CURRENT_TIMESTAMP(), '" + userId + "', '" +
                 topicId + "')",
             [res]() -> void {
-              VLOG(0) << "Thread added successfully.";
+              snode::semantic::appLog().debug() << "Thread added successfully.";
               res->redirect("/");
             },
             [res](const std::string &error, unsigned int errorNum) -> void {
-              VLOG(0) << "Adding new thread failed: " << error << ", "
+              snode::semantic::appLog().error() << "Adding new thread failed: " << error << ", "
                       << errorNum << ".";
               res->redirect("/");
             });

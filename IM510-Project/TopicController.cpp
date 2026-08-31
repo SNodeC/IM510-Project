@@ -3,6 +3,8 @@
 #include "StyleHtmlProvider.h"
 #include "WebServer.h"
 
+#include <SemanticLog.h>
+
 TopicController::TopicController() {}
 
 void TopicController::initRoutes(WebServer &webServer) {
@@ -16,7 +18,7 @@ void TopicController::initRoutes(WebServer &webServer) {
             webServer.getLoggedInUserName() + "'",
         [res](const MYSQL_ROW row) -> void {
           if (row != nullptr) {
-            VLOG(0) << "User found.";
+            snode::semantic::appLog().debug() << "User found.";
             StyleHtmlProvider styleProvider;
 
             res->send("<div class=\"banner\">"
@@ -39,11 +41,11 @@ void TopicController::initRoutes(WebServer &webServer) {
                       "</div>" +
                       styleProvider.getHtml());
           } else {
-            VLOG(0) << "User not found.";
+            snode::semantic::appLog().debug() << "User not found.";
           }
         },
         [res](const std::string &error, unsigned int errorNum) -> void {
-          VLOG(0) << "User not found: " << error << ", " << errorNum << ".";
+          snode::semantic::appLog().warn() << "User not found: " << error << ", " << errorNum << ".";
           res->redirect("/");
         });
   });
@@ -58,11 +60,11 @@ void TopicController::initRoutes(WebServer &webServer) {
             "INSERT INTO `topic`(`name`, `timestamp`, `users__id`) VALUES('" +
                 topicName + "', CURRENT_TIMESTAMP(), '" + userId + "')",
             [res]() -> void {
-              VLOG(0) << "Topic added successfully.";
+              snode::semantic::appLog().debug() << "Topic added successfully.";
               res->redirect("/");
             },
             [res](const std::string &error, unsigned int errorNum) -> void {
-              VLOG(0) << "Adding new topic failed: " << error << ", "
+              snode::semantic::appLog().error() << "Adding new topic failed: " << error << ", "
                       << errorNum << ".";
               res->redirect("/");
             });
@@ -146,7 +148,7 @@ void TopicController::initRoutes(WebServer &webServer) {
           }
         },
         [](const std::string &errorString, unsigned int errorNumber) -> void {
-          VLOG(0) << "Query failed 4: " << errorString << " : " << errorNumber;
+          snode::semantic::appLog().error() << "Query failed 4: " << errorString << " : " << errorNumber;
         });
   });
 }

@@ -1,4 +1,5 @@
 #include <snode.c/database/mariadb/MariaDBCommandSequence.h>
+#include <SemanticLog.h>
 
 #include "PostController.h"
 
@@ -28,7 +29,7 @@ void PostController::initRoutes(WebServer &webServer) {
             },
             [](const std::string &errorString,
                unsigned int errorNumber) -> void {
-              VLOG(0) << "Query failed 6: " << errorString << " : "
+              snode::semantic::appLog().error() << "Query failed 6: " << errorString << " : "
                       << errorNumber;
             })
         .query(
@@ -118,12 +119,12 @@ void PostController::initRoutes(WebServer &webServer) {
                     "</div>"
                     "</div>" +
                     styleProvider.getHtml());
-                VLOG(0) << "finish";
+                snode::semantic::appLog().debug() << "finish";
               }
             },
             [](const std::string &errorString,
                unsigned int errorNumber) -> void {
-              VLOG(0) << "Query failed 7: " << errorString << " : "
+              snode::semantic::appLog().error() << "Query failed 7: " << errorString << " : "
                       << errorNumber;
             });
   });
@@ -142,10 +143,10 @@ void PostController::initRoutes(WebServer &webServer) {
                 threadId + "')",
             [res, threadId]() -> void {
               res->redirect("/posts?" + threadId);
-              VLOG(0) << "Post added successfully.";
+              snode::semantic::appLog().debug() << "Post added successfully.";
             },
             [](const std::string &error, unsigned int errorNum) -> void {
-              VLOG(0) << "Adding new post failed: " << error << ", " << errorNum
+              snode::semantic::appLog().error() << "Adding new post failed: " << error << ", " << errorNum
                       << ".";
             });
       });

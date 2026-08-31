@@ -1,4 +1,5 @@
 ﻿#include <snode.c/express/middleware/StaticMiddleware.h>
+#include <SemanticLog.h>
 
 #include "WebServer.h"
 
@@ -36,16 +37,16 @@ void WebServer::listen() {
           -> void { // Listen on all IPv4 interfaces on port 8001{
         switch (state) {
         case core::socket::State::OK:
-          VLOG(1) << "in: listening on '" << socketAddress.toString() << "'";
+          snode::semantic::appLog().info() << "in: listening on '" << socketAddress.toString() << "'";
           break;
         case core::socket::State::DISABLED:
-          VLOG(1) << "in: disabled";
+          snode::semantic::appLog().info() << "in: disabled";
           break;
         case core::socket::State::ERROR:
-          VLOG(1) << "in: non critical error occurred";
+          snode::semantic::appLog().warn() << "in: non critical error occurred";
           break;
         case core::socket::State::FATAL:
-          VLOG(1) << "in: critical error occurred";
+          snode::semantic::appLog().critical() << "in: critical error occurred";
           break;
         }
       });
